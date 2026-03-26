@@ -1,0 +1,71 @@
+[gd_scene load_steps=3 format=3 uid="uid://bh013ke8c47et"]
+
+[ext_resource type="Script" uid="uid://d3yf6xmtdfiyo" path="res://scripts/lobby.gd" id="1_iroie"]
+[ext_resource type="Texture2D" uid="uid://bvsqx4xlv52pt" path="res://imagenes/wave_1.png" id="1_yvwyf"]
+
+[node name="lobby" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_iroie")
+
+[node name="fondo" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.18359044, 0.18359044, 0.18359044, 1)
+
+[node name="SkinWave" type="Sprite2D" parent="."]
+texture_filter = 4
+position = Vector2(336, 328)
+rotation = 0.12217305
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_yvwyf")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="."]
+custom_minimum_size = Vector2(200, 300)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -423.0
+offset_top = -150.0
+offset_right = -223.0
+offset_bottom = 150.0
+grow_horizontal = 0
+grow_vertical = 2
+alignment = 1
+
+[node name="Niveles" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "NIVELES"
+
+[node name="Skines" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "SKINES"
+
+[node name="Ajustes" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "AJUSTES"
+
+[node name="Salir" type="Button" parent="VBoxContainer"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "SALIR
+"
+
+[connection signal="pressed" from="VBoxContainer/Niveles" to="." method="_on_niveles_pressed"]
+[connection signal="pressed" from="VBoxContainer/Skines" to="." method="_on_skines_pressed"]
+[connection signal="pressed" from="VBoxContainer/Ajustes" to="." method="_on_ajustes_pressed"]
+[connection signal="pressed" from="VBoxContainer/Salir" to="." method="_on_salir_pressed"]

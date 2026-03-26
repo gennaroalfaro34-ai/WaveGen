@@ -1,0 +1,19 @@
+[gd_scene load_steps=4 format=3 uid="uid://b5i6itcp0dy8"]
+
+[ext_resource type="Texture2D" uid="uid://ctetobdqeju42" path="res://imagenes/lobby_ui.png" id="1_hvffv"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hvffv"]
+atlas = ExtResource("1_hvffv")
+region = Rect2(0, 320, 64, 64)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_llqjh"]
+size = Vector2(16, 32)
+
+[node name="pincho" type="StaticBody2D"]
+collision_layer = 2
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture = SubResource("AtlasTexture_hvffv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_llqjh")

@@ -1,0 +1,14 @@
+[gd_scene load_steps=3 format=3 uid="uid://w00u2cflsa2g"]
+
+[ext_resource type="Script" uid="uid://ctby7btfkwn38" path="res://scripts/meta.gd" id="1_keujg"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_2i80l"]
+size = Vector2(64, 64)
+
+[node name="meta" type="Area2D" groups=["meta"]]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_keujg")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_2i80l")

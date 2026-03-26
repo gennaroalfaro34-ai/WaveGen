@@ -1,0 +1,59 @@
+[gd_scene load_steps=6 format=3 uid="uid://bnlk3jrqojkwu"]
+
+[ext_resource type="Script" uid="uid://d3bo26rld684l" path="res://scripts/player.gd" id="1_com50"]
+[ext_resource type="Texture2D" uid="uid://bvsqx4xlv52pt" path="res://imagenes/wave_1.png" id="1_t83pv"]
+[ext_resource type="Material" uid="uid://ciokfms415puw" path="res://cosas_mas/particula_muerte.tres" id="3_pdod8"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c0cf0"]
+size = Vector2(17, 17)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_com50"]
+size = Vector2(17, 17)
+
+[node name="player" type="CharacterBody2D" groups=["jugador"]]
+script = ExtResource("1_com50")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+texture_filter = 4
+scale = Vector2(0.05, 0.05)
+texture = ExtResource("1_t83pv")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+position = Vector2(-3.5, -0.5)
+shape = SubResource("RectangleShape2D_c0cf0")
+
+[node name="Line2D" type="Line2D" parent="."]
+joint_mode = 2
+
+[node name="Camera2D" type="Camera2D" parent="."]
+position = Vector2(300, 0)
+process_callback = 0
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+drag_left_margin = 0.0
+drag_top_margin = 0.8
+drag_right_margin = 0.0
+drag_bottom_margin = 0.8
+editor_draw_drag_margin = true
+
+[node name="zonamuerte" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 6
+
+[node name="zonamuerte" type="CollisionShape2D" parent="zonamuerte"]
+position = Vector2(-3.5, -0.5)
+shape = SubResource("RectangleShape2D_com50")
+debug_color = Color(0.9899649, 0, 0.28971654, 0.41960785)
+
+[node name="ParticulasMuerte" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 30
+one_shot = true
+speed_scale = 2.24
+explosiveness = 1.0
+process_material = ExtResource("3_pdod8")
+
+[node name="ParticulasVictoria" type="GPUParticles2D" parent="."]
+emitting = false
+amount = 20
+process_material = ExtResource("3_pdod8")
